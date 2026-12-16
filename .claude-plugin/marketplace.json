@@ -1,0 +1,13 @@
+{
+  "name": "deslop",
+  "owner": { "name": "Leshem Choshen", "url": "https://github.com/borgr" },
+  "metadata": { "description": "Editing pass for model-drafted scientific and grant prose." },
+  "plugins": [
+    {
+      "name": "deslop",
+      "source": "./",
+      "description": "Edit model-drafted scientific and grant prose: cut hollow sentences and checklist paragraphs, ask for missing facts, never invent them",
+      "version": "1.0.0"
+    }
+  ]
+}
