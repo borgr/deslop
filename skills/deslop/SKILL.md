@@ -94,7 +94,8 @@ mitigating only two.
 
 A figurative or generic verb carries the claim: datasets "feed" training, clinics "measure
 progress", repairs "arrive too late", WP1 "hands" WP2, results "paint a nuanced picture", we
-"leverage" techniques to "process" data, X "serves as" / "stands as" / "features" Y.
+"leverage" techniques to "process" data, X "serves as" / "stands as" / "features" Y, or we
+"translate" / "turn" X into "actionable insights" / "clean signals".
 - Test. Rewrite with a literal verb and the actor performing the step. If the literal version
   needs missing facts, the figure hides a gap. If it is just as short and needs no new facts,
   use it anyway.
@@ -215,9 +216,10 @@ skip 1a. Its fixes follow the ground rules above, and it beats 1b when the two c
 - **Decorative bold and labeled lists.** Turn bold-colon bullets into prose when labels add no
   information.
 - **Stiff vocabulary (style check only).** Replace when a plain word is just as precise:
-  additionally, bolster, crucial, delve, enhance, garner, interplay, intricate, key (adj.),
-  landscape (abstract), leverage, meticulous, pivotal, robust (figurative), showcase,
-  testament, underscore (verb), valuable, vibrant, novel (as praise).
+  actionable, additionally, bolster, crucial, delve, enhance, frictionless, garner, interplay,
+  intricate, key (adj.), landscape (abstract), leverage, meticulous, pivotal, robust
+  (figurative), seamless, showcase, testament, underscore (verb), valuable, vibrant, novel
+  (as praise).
 
 ## Pass 2: jargon and terminology drift
 
