@@ -1,15 +1,18 @@
 # deslop
 
-A [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill for editing scientific
-and grant prose that a language model drafted. It cuts or questions what makes such text read
-as hollow and machine-made, and it never invents a fact to do so. When a fix needs a number,
-a protocol or a baseline, deslop asks you for it and leaves the sentence alone.
+A [Claude Code](https://docs.anthropic.com/en/docs/claude-code) plugin with two skills:
+- **`/deslop`** edits model-drafted scientific and grant prose to cut hollow sentences,
+  checklist paragraphs and placeholder specifics without inventing facts.
+- **`/deslop-social`** edits model-drafted social media posts and research threads (Bluesky,
+  X/Twitter) to remove meta-framing, manufactured drama, reaction adjectives and
+  compression-induced overclaiming while preserving a human voice.
 
-It is for cleaning a draft before you put your name on it. It does not teach you to write
-better and it does not detect AI text. To improve prose you wrote yourself, use
+When a fix needs a number, protocol or baseline, both skills ask you for it and leave the
+sentence alone. They clean drafts before you put your name on them. They do not detect AI
+text. To improve prose you wrote yourself, use
 [paper-sharpener](https://github.com/borgr/paper-sharpener).
 
-## What it catches
+## What `/deslop` catches
 
 Model drafts are fluent, so word lists catch little. Most of what gives them away is content
 that is thinner than its form.
@@ -24,9 +27,15 @@ that is thinner than its form.
 | F. No stake | "we will investigate", "more robust" | Nothing can fail, so nothing is promised |
 | G. Checklist paragraph | ethics, compute, a pilot and code release, one sentence each | Every box at the same volume, so the reader cannot tell what the plan hinges on |
 
-Each rule has a test that must fail before anything is flagged, and a list of what to keep, so
-it leaves good human prose alone. Later passes handle wording tics, jargon and terminology
-drift, and sentence flow after Gopen & Swan's "The Science of Scientific Writing".
+Each rule has a test that must fail before anything is flagged, and a Keep list so it leaves
+good human prose alone. Later passes handle wording tics, editorial hype and reaction
+adjectives, jargon and terminology drift, sentence flow after Gopen & Swan's "The Science of
+Scientific Writing", and post-cut continuity.
+
+Follow-up integration lives in `skills/deslop/references/followup.md` so it is loaded only when
+you reply to Questions or `[cut?]` proposals. An optional Pass 4 helper script
+(`skills/deslop/scripts/audit.py`) checks exact word counts, per-post social character limits,
+preserved numbers and verbatim `[cut? ...]` spans deterministically.
 
 The output puts questions for you first, then the revised text with proposed cuts marked
 `[cut? ...]`, then one report line per change.
@@ -40,21 +49,22 @@ claude plugin marketplace add borgr/deslop
 claude plugin install deslop@deslop
 ```
 
-Or link the skill directory, so `git pull` updates it:
+Or link the skill directories, so `git pull` updates them:
 
 ```sh
 git clone https://github.com/borgr/deslop.git ~/deslop
 ln -s ~/deslop/skills/deslop ~/.claude/skills/deslop
+ln -s ~/deslop/skills/deslop-social ~/.claude/skills/deslop-social
 ```
 
-The skill runs only when asked. Type `/deslop` followed by the text or the file.
+Both skills run only when asked (`/deslop` or `/deslop-social` followed by the text or file).
 
 ## Make it yours
 
 `skills/deslop/house-style.md` holds one author's word and punctuation rules (no colon
-lead-ins, no semicolon chains, no em dashes, no "where" clauses, no "what" as a noun). They
-are preferences, and pre-2023 papers break them freely. Replace the file with your own list, or
-delete it to skip that pass.
+lead-ins, no semicolon chains, no em dashes, no "where" relative clauses, no bare "what" as a
+noun). They are preferences, and pre-2023 papers break them freely. Replace the file with your
+own list, or delete it to skip that pass.
 
 ## How well it works
 
@@ -74,15 +84,20 @@ The test material, the key and all annotations are in [`eval/`](eval/README.md).
 
 Run the skill on real drafts and report what it got wrong. [`REVIEW_PROMPT.md`](REVIEW_PROMPT.md)
 is a ready-made brief for having another model test, criticize and extend the skill against
-`eval/`. A new rule needs the same form as the existing ones (pattern, test, reader line, fix,
-keep list) and evidence that it fires on model text more than on human text.
+`eval/`. A new rule needs the same form as the existing ones (pattern, test, fix, keep list)
+and evidence that it fires on model text more than on human text.
 
-## Sources
+## Related skills and sources
 
-- The author's corrections to model drafts of grant proposals.
-- The pattern catalog in [blader/humanizer](https://github.com/blader/humanizer) (MIT), which
-  builds on Wikipedia's "Signs of AI writing".
-- Gopen & Swan, "The Science of Scientific Writing" (American Scientist, 1990).
+- `self-check` in [paper-sharpener](https://github.com/borgr/paper-sharpener) queries a
+  finished paper against itself (numbers, cross-references, claim calibration, terminology
+  drift). Run `self-check` after `deslop` before submission.
+- Grant-writing skills in `borgr/bsf-review` budget emphasis devices, including "not X but Y"
+  (D4). `deslop` cuts only the empty cases.
+- Sources: the author's corrections to model drafts of grant proposals; the pattern catalog in
+  [blader/humanizer](https://github.com/blader/humanizer) (MIT), which builds on Wikipedia's
+  "Signs of AI writing"; Gopen & Swan, "The Science of Scientific Writing" (American Scientist,
+  1990).
 
 ---
 More tools and guides by Leshem Choshen: [tools](https://borgr.github.io/tools/) · [guides](https://borgr.github.io/guides/) · [homepage](https://borgr.github.io/)

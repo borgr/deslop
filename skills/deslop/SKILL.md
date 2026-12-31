@@ -8,329 +8,288 @@ disable-model-invocation: true
 
 # De-slop pass
 
-Run Passes 0–4 in order. Each pass is a full read. Keep the author's working sentences and
-make minimal edits in the author's voice. On text the author wrote (not model-drafted), run
-only Pass 0 and Pass 1a, proposing every change instead of applying it. On mixed drafts, when
-the author marks which paragraphs are author-written, run only Pass 0 and Pass 1a (proposals
-only) on those paragraphs, Passes 0–4 on model-drafted ones, and Pass 4 consistency,
-post-cut continuity and word count across the full draft. When the author replies to
-Questions, `[cut?]` proposals or author-text proposals, skip Passes 0–4 and run only
-Follow-up integration below.
+Run Passes 0–4 in order, keeping the author's working sentences and voice with minimal edits.
+- **Author-written text** (not model-drafted): run only Pass 0 and Pass 1a, proposing every
+  change instead of applying it.
+- **Mixed drafts** (when author-written paragraphs are marked): run Pass 0 and Pass 1a
+  (proposals only) on marked paragraphs, Passes 0–4 on model-drafted ones, and Pass 4
+  consistency, post-cut continuity and word count across the full draft.
+- **Follow-up replies** to Questions, `[cut?]` proposals or author-text proposals: skip
+  Passes 0–4 and follow [references/followup.md](references/followup.md).
 
 ## Ground rules
 
 - **Never invent facts.** Never supply numbers, protocols, actors, baselines, citations,
-  causal links between facts, or glosses fixing this project's scope. Glossing a general
-  field term is fine.
-- **Never strengthen a claim or widen its scope.** Deleting a hedge, or the "almost" in "almost
-  all", strengthens a claim as surely as rewording it. Do not upgrade a hedge to a certainty
-  ("may" / "suggests" → "is" / "shows"), turn an association into a cause, or shift a
-  past-tense study-scoped finding into a universal present-tense rule. Keep sample, condition
-  and tense qualifiers intact when cutting or merging.
-- **Apply safe edits and ask about missing facts.** Apply edits needing no new fact
-  (rewording, merging, reordering, deleting a tic). When part of a fix needs a fact, apply the
-  safe part, leave the uncertain phrase intact, and ask about it.
-- **Cut by proposal.** Deleting a whole sentence or claim is a proposal. Leave the original
-  sentence verbatim in `[cut? ...]` without polishing it. If part of the sentence carries a
-  real fact, edit that part and cut or question only the hollow clause.
-- **Flag cleanly.** Report each edited sentence once, under the primary rule (tie-break:
-  A, B, D, C, F, E, then Pass 1), listing other applied rules in parentheses. Rule G flags a
+  causal links, or glosses fixing this project's scope. Glossing a general field term is fine.
+- **Never strengthen a claim or widen its scope.** Never drop a hedge or narrowing qualifier
+  ("almost"), upgrade "may"/"suggests" to "is"/"shows", turn association into causation, or
+  shift a past-tense study-scoped finding into a universal rule. Keep sample, condition and
+  tense qualifiers intact when cutting or merging.
+- **Apply safe edits and ask about missing facts.** Apply edits needing no new fact (rewording,
+  merging, reordering, cutting a tic). If part of a fix needs a fact, apply the safe part,
+  leave the uncertain phrase intact, and ask.
+- **Cut by proposal.** Whole-sentence or claim cuts are proposals. Wrap the original sentence
+  verbatim in `[cut? ...]` without polishing it. If part of a sentence holds a real fact, edit
+  that part and cut or question only the hollow clause.
+- **Flag cleanly.** Report each edited sentence once under its primary rule (tie-break:
+  A, B, D, C, F, E, then Pass 1), listing secondary rules in parentheses. Rule G flags a
   paragraph, never an individual sentence.
 - **A pattern only nominates.** Flag only when the text fails the rule's test.
-- **Precedence.** Word/page limits beat Pass 2 glosses. Pass 1a beats Pass 1b. Pass 0 keeps
+- **Precedence.** Word/page limits beat Pass 2 glosses. Pass 1a beats Pass 1b. Pass 0 Keeps
   beat later passes.
 
 ## Pass 0: content thinner than its form
 
-The intended reader is the venue's (for a grant, a panel member from a neighbouring field,
-matching Pass 2). Run Pass 0 first so later passes do not polish sentences that should be cut
-or questioned. Exceptions excuse a form, never empty content. In a short abstract, prefer
-merging to cutting to preserve length.
+The intended reader is the venue's (for a grant, a panel member from a neighbouring field).
+Run Pass 0 first so later passes do not polish sentences that should be cut or questioned.
+Exceptions excuse a form, never empty content. In a short abstract, prefer merging to cutting.
 
 ### A. Nothing new to the intended reader
-
 Default methods stated as principles ("a gain counts only when it appears on unseen patients"),
-well-known field history, ritual risk/limitation lines ("Aim 2b provides a fallback", "further
-research is needed"), generic justifications ("we chose X because it suits our goals"), gap
-boilerplate ("remains poorly understood", "we address this gap"), bare release lines with no
-repository, license or timeline ("All code will be released"), and literature paragraphs
-closing by pointing at our own objective.
-- Test. Would the intended reader learn anything specific? For a project sentence, would it
-  still hold for an unrelated project?
-- Reader. "Every proposal this round has this sentence. It spends lines I wanted on your
-  method."
-- Fix. Propose `[cut?]`, or ask for the non-default part (number, protocol, deviation,
-  license/repository, or why this gap matters here).
-- Keep
-  - defaults stated with a number or named instance ("mean and s.d. over five seeds")
-  - cited sentences whose finding a project claim in the same paragraph or section uses
-  - definitions used later, or context facts used by a later sentence (a "However" pivot alone
-    does not count)
-  - methodology statements in a paper about method
-  - lines required by reporting guidelines, ethics bodies or funder templates (SPIRIT,
-    CONSORT, data management)
-  - one brief thanks in a response letter
+well-known field history, ritual risk/limitation lines ("further research is needed"), generic
+justifications ("chosen because it suits our goals"), gap boilerplate ("remains poorly
+understood"), bare release lines with no repo/license/timeline ("All code will be released"),
+and literature paragraphs closing by pointing at our own objective.
+- **Test.** Would the reader learn anything specific? Would a project sentence still hold for
+  an unrelated project?
+- **Fix.** Propose `[cut?]`, or ask for the non-default part (number, protocol, deviation,
+  repo/license, or why this gap matters here).
+- **Keep.** Defaults with a number or named instance ("mean and s.d. over five seeds"); cited
+  findings used by a project claim in the same paragraph or section; definitions or context
+  facts used later (a "However" pivot alone does not count); method statements in a methods
+  paper; template/guideline lines (SPIRIT, CONSORT, data management); one brief thanks in a
+  response letter.
 
 ### B. Said twice or unkept internal promise
-
-A headline and its gloss ("The real clinics measure progress: a gain counts only when..."), a
-teaser holding back the next sentence ("One edge runs backwards.", "Three factors interact."),
-a closer restating the paragraph or section, a staged run-up ("The key insight is that..."), a
-rhetorical question setting up a reveal, an appositive renaming the claim, a circular
-means-end restatement ("improves efficiency by reducing overhead"), or the same claim repeated
-in one paragraph. Also internal mismatches: announcing "three factors" then listing five,
-promising an interaction then testing factors in isolation, naming three risks then mitigating
-only two, or claiming three properties while testing two.
-- Test. For repetition, delete the weaker statement: does that lose (a) a checkable qualifier,
-  number or named condition, (b) a defined term or pattern name ("non-monotonic"), (c) a
-  cause, contrast or purpose between halves that differ in content, (d) a topic sentence
-  supported by later specifics, (e) the practical meaning of a quantitative result, or (f) a
-  synthesis drawing a new takeaway across separate sentences (not a bare recap)? If none, it
-  was said twice. For a promise or count, verify every announced item is delivered and matches
-  the stated claim.
-- Reader. "I expect the second version to add something and find nothing, or you promised
-  three items and dropped one."
-- Fix. Keep the version with the facts. Under (c), shrink the weaker half to a connective. If
-  merging stacks two causal links, keep a full stop. For a count or mitigation mismatch, leave
-  the text intact and ask the author.
-- Keep venue-required summaries, one-line transitions introducing the next section without
-  recapping the current one, contribution/finding lists and their announcing sentence,
-  informal-then-formal result pairs, research questions answered in the next sentence, and
-  change descriptions followed by quoted edits in a response letter.
+A headline and its gloss ("The real clinics measure progress: a gain counts only when..."),
+teasers holding back the next sentence ("One edge runs backwards."), recapping closers, staged
+run-ups ("The key insight is that..."), rhetorical questions setting up a reveal, appositives
+renaming the claim, circular means-end restatements ("improves efficiency by reducing
+overhead"), or repeated claims in one paragraph. Also internal mismatches: announcing "three
+factors" then listing five, promising an interaction then testing factors in isolation, or
+claiming three properties/mitigations while covering two.
+- **Test.** Delete the weaker half: does that lose (a) a checkable qualifier/number/condition,
+  (b) a defined term ("non-monotonic"), (c) a cause/contrast/purpose between distinct halves,
+  (d) a topic sentence supported by specifics, (e) the practical meaning of a number, or (f) a
+  new takeaway across sentences (not a bare recap)? If none, it was said twice. For counts or
+  promises, verify every announced item is delivered.
+- **Fix.** Keep the version with the facts. Under (c), shrink the weaker half to a connective
+  (keep a full stop if merging stacks two causal links). For count/mitigation mismatches, leave
+  intact and ask.
+- **Keep.** Venue-required summaries, one-line transitions introducing the next section without
+  recapping, contribution/finding lists with their announcing sentence, informal-then-formal
+  result pairs, research questions answered next, and change descriptions before quoted edits
+  in a response letter.
 
 ### C. Figure of speech in place of a mechanism
-
-A figurative or generic verb carries the claim: datasets "feed" training, clinics "measure
-progress", repairs "arrive too late", WP1 "hands" WP2, results "paint a nuanced picture", we
-"leverage" techniques to "process" data, X "serves as" / "stands as" / "features" Y, or we
-"translate" / "turn" X into "actionable insights" / "clean signals".
-- Test. Rewrite with a literal verb and the actor performing the step. If the literal version
-  needs missing facts, the figure hides a gap. If it is just as short and needs no new facts,
-  use it anyway.
-- Reader. "It sounds like an explanation, but I could not name the actual step."
-- Fix. Use the literal version, or ask for the missing step.
-- Keep reporting verbs (show, suggest, indicate), standard field metaphors used literally
+Figurative or generic verbs carrying the claim: datasets "feed" training, WP1 "hands" WP2,
+results "paint a nuanced picture", we "leverage" techniques to "process" data, X "serves as" /
+"stands as" / "features" Y, or we "translate"/"turn" X into "actionable insights"/"clean
+signals".
+- **Test.** Rewrite with a literal verb and actor. If that needs missing facts, the figure
+  hides a gap. If equally short with no new facts, use the literal verb anyway.
+- **Fix.** Use the literal version, or ask for the missing step.
+- **Keep.** Reporting verbs (show, suggest, indicate), standard field metaphors used literally
   (attention, distill, "dopamine signals prediction error"), and figures whose literal
-  procedure appears in the same or next sentence or at a cited section. An inanimate subject
+  procedure appears in the same/next sentence or a cited section. An inanimate subject
   (results, data, sessions) does not excuse a vague verb.
 
 ### D. Unearned totality
-
 "every session records", "all common modalities", "eliminates errors", "ensures
-reproducibility", "no prior work", "solely due to", or a completeness tail ("the clinician's next
-action and why").
-- Test. Does the text or a citation give the count, scope, ablation or stopping criterion?
-- Reader. "Every? Solely? Do you actually know that?"
-- Fix. Cut or narrow the quantifier or tail. Ask the author if a count or scope is needed.
-- Keep procedural commitments holding by construction ("every metadata update is journaled",
-  "all participants gave consent"), never outcome claims ("blocks hazardous operations" is an
-  outcome, whereas "blocks operations matching its rules" is procedural). Keep textbook facts,
+reproducibility", "no prior work", "solely due to", or completeness tails ("the clinician's
+next action and why").
+- **Test.** Does the text or a citation supply the count, scope, ablation or stopping rule?
+- **Fix.** Cut or narrow the quantifier/tail, or ask for the count/scope.
+- **Keep.** Procedural commitments holding by construction ("every metadata update is
+  journaled", never outcome claims like "blocks hazardous operations"), textbook facts,
   recommendations, definitions, proved results, and hedged priority claims ("to the best of
-  our knowledge, the first...") backed by a stated scope or search.
+  our knowledge, the first...") backed by stated scope.
 
 ### E. Placeholder specifics
-
-A modifier or noun phrase names the slot for a decision without making it: "pre-specified
-thresholds", "selected layers", "several frontier models", "high-confidence predictions",
-"commensurate rate", "an open license", "an active project", "low-cost tablets", "appropriate
-baselines". The sentence reads as concrete on a skim while withholding every checkable choice.
-- Test. Could two reviewers disagree on the concrete threshold, model list, license, project
-  or selection rule, with nothing in the paragraph or a cited section settling it?
-- Reader. "You wrote 'pre-specified' and 'selected', so I assume you chose them, yet you never
-  say which ones."
-- Fix. Leave the phrase intact and ask for the concrete choice (or whether it is intentionally
-  deferred to a named step).
-- Keep abstracts or intros whose specifics appear in a later section, standard mathematical
-  caveats ("under mild differentiability conditions"), standard textbook methods ("standard
-  stochastic gradient ascent"), and placeholders tied to a named decision rule ("thresholds
-  set from the Q1 pilot").
+Modifiers naming a decision slot without making the choice: "pre-specified thresholds",
+"selected layers", "several frontier models", "high-confidence predictions", "commensurate
+rate", "an open license", "low-cost tablets", "appropriate baselines".
+- **Test.** Could two reviewers disagree on the concrete threshold, model list, license or
+  selection rule with nothing in the paragraph or a cited section settling it?
+- **Fix.** Leave intact and ask for the concrete choice (or whether it is deferred to a named
+  step).
+- **Keep.** Abstracts/intros whose specifics appear in a later section, standard mathematical
+  caveats ("under mild differentiability conditions"), textbook methods, and placeholders tied
+  to a named decision rule ("thresholds set from the Q1 pilot").
 
 ### F. No stake
-
-Aims framed as activity ("we will investigate, explore, shed light on"), comparatives without
-a reference ("improved", "more robust", "better generalization", "in a way existing tests do
-not"), and reported empirical results of this study calling a difference "significant" or
-"significantly" better with no statistical test, p-value, CI or cited table or figure (unless
-a supplied table or figure omits tests and CIs).
-- Test. Is there a stake: a refutable prediction, a scoped deliverable ("map cell types across
-  12 retinal stages"), a "whether" question whose outcomes change a named decision, a
-  comparative with both baseline and margin, or a statistical test/p-value/CI backing
-  "significant(ly)"?
-- Reader. "Nothing here can fail, so nothing here is promised."
-- Fix. Ask for the stake, noting whether the answer is a project fact or a citation. Do not
-  invent a hypothesis for descriptive work. For unbacked "significant(ly)", leave the word
-  intact and ask whether statistical significance was tested (if so, add test/p-value) or
-  whether it is a non-statistical magnitude claim (if so, delete "significantly" or add the
-  numeric delta or ratio if absent).
-- Keep comparatives with a baseline in an adjacent sentence or cited table, activity verbs
-  whose result or theorem follows in the same or next sentence ("We study X. We find..."), an
-  explicit thesis the project argues, and for "significant(ly)", cited prior work, standalone
-  abstracts or intros whose tests appear in a later section, and non-statistical senses
-  ("clinically significant", "significant burden", "significant digits").
+Activity-framed aims ("we will investigate, explore, shed light on"), unreferenced comparatives
+("improved", "more robust", "in a way existing tests do not"), and reported empirical results
+of this study calling a difference "significant(ly)" better without a statistical test,
+p-value, CI, or cited table/figure (unless a supplied table/figure omits tests and CIs).
+- **Test.** Is there a refutable prediction, scoped deliverable ("map cell types across 12
+  retinal stages"), decision-changing "whether" question, comparative with baseline and margin,
+  or test/p-value/CI backing "significant(ly)"?
+- **Fix.** Ask for the stake (fact or citation). Do not invent a hypothesis for descriptive
+  work. For unbacked "significant(ly)", leave intact and ask whether statistical significance
+  was tested (add test/p-value) or whether it is a magnitude claim (cut "significantly" or add
+  the numeric delta/ratio).
+- **Keep.** Comparatives with a baseline in an adjacent sentence or cited table; activity verbs
+  whose result follows in the same/next sentence ("We study X. We find..."); an explicit
+  thesis; and for "significant(ly)", cited prior work, abstracts/intros whose tests appear
+  later, and non-statistical senses ("clinically significant", "significant digits").
 
 ### G. Checklist paragraph
-
-Paragraph-level rule. Sentences open on fresh, unrelated subjects ticking expected grant boxes
-at uniform weight ("Ethical approval...", "Participants will be compensated...", "A pilot...",
-"All code will be released."), or march through three or more ordinal openers ("First...
-Second... Third...") without showing priority or dependency. A sequential procedure also fails
-if unrelated compliance, compute, hyperparameter or release boxes are appended at equal weight.
-- Test. Three or more unrelated subject jumps, or three or more ordinal openers, nominate the
-  paragraph. Ask whether the reader can tell which 1–2 items carry the real difficulty or risk
-  and how the items depend on each other.
-- Reader. "Every box is ticked at the same volume, so I cannot tell what the plan hinges on or
-  could fail at."
-- Fix. Group sentences sharing a subject, flag boilerplate lines under A, and ask which 1–2
-  items carry the main risk or bottleneck and whether logistics can move to a short note or
-  table. Do not invent dependencies or fake connectives between unrelated items.
-- Keep
-  - methods or implementation-details paragraphs listing independent settings, hyperparameters
-    or hardware specs
-  - multi-finding abstract or contribution summaries
-  - template-required compliance lists
-  - pipelines in which each step uses the previous step's output, with no unrelated logistics
-    boxes appended at equal weight
-  - paragraphs devoting most of their depth to a stated central risk or dependency (merely
-    labeling item 1 "the principal risk" does not exempt four equal-weight boxes after it)
+Paragraph-level rule. Sentences open on fresh, unrelated subjects ticking expected boxes at
+uniform weight ("Ethical approval...", "A pilot...", "All code will be released."), or march
+through three or more ordinal openers ("First... Second... Third...") without priority or
+dependency. Pipelines also fail when unrelated compliance, compute, hyperparameter or release
+boxes are appended at equal weight.
+- **Test.** Three or more unrelated subject jumps or ordinal openers nominate the paragraph.
+  Can the reader tell which 1–2 items carry the real difficulty/risk and how items depend on
+  each other?
+- **Fix.** Group shared subjects, flag boilerplate under A, and ask which 1–2 items carry the
+  main risk/bottleneck and whether logistics can move to a note or table. Never invent links.
+- **Keep.** Methods/implementation-details paragraphs listing independent settings or specs;
+  multi-finding abstract/contribution summaries; template-required compliance lists; pure
+  pipelines in which each step uses the previous output; paragraphs devoting most of their
+  depth to a stated central risk (merely labeling item 1 "the principal risk" does not exempt
+  four equal-weight boxes after it).
 
 ## Pass 1: wording and house style
 
 ### 1a. House style (highest priority)
-
-Read `house-style.md` next to this file and apply it. It holds the author's own word and
-punctuation rules, which are preferences, not general principles. If the file is missing,
-skip 1a. Its fixes follow the ground rules above, and it beats 1b when the two conflict.
+Read [house-style.md](house-style.md) next to this file and apply it. Skip 1a if missing. Its
+fixes follow the Ground rules and beat 1b on conflict.
 
 ### 1b. Style tics (style filter, not proof of AI)
 
-- **Shallow trailing clauses (`-ing` or `, which <benefit>`).** "..., enabling ministries to
-  adapt it...", "..., which allows them to redirect their limited time...". Cut the trailing
-  claim, or give it its own verb if supported. Keep participles stating method ("using X",
-  "trained on Y") or carrying a number or named object ("improving BLEU by 2").
-- **False ranges.** Abstract "from X to Y" spans naming no real scale ("from basic theory to
-  clinical practice"). State the concrete scope instead. Keep literal numeric, temporal or
-  physical ranges ("from sixteen to thirty layers").
-- **Inflated significance.** "plays a key role", "marks a shift", "reflects a broader", "paves
-  the way", "opens new avenues", "sheds light on" (in results, while aims go to Pass 0 F). Keep
-  the fact and drop the inflation. Also when "While/Although <concrete limitation or negative
-  result>, <main clause>" buries a finding under vacuous praise ("remains promising",
-  "demonstrates overall robustness"), drop the praise and promote the limitation to the main
-  clause (substituting the named subject if needed, and adding "However," if the preceding
-  sentence makes a positive claim), provided the next sentence does not refer back to,
-  elaborate on or contrast with the dropped clause. When the concession uses "Despite <NP>" or
-  the main clause relies on an unbacked comparative or threshold ("competitive", "practical",
-  "viable") without a concrete compensating fact, leave it intact and ask for the compensating
-  fact or metric (Pass 0 E/F). Keep concrete compensating facts, practical-relevance context
-  ("negligible for offline batch processing") and explicit study scope.
-- **Editorial hype on numbers or reporting verbs.** Delete "dramatically", "impressively",
-  "remarkably", "strikingly" and "clearly" in unhedged affirmative assertions only (never under
-  negation, lexical negatives such as "fails", "unlikely" or "without", conditionals or
-  questions) when (a) an explicit numeric magnitude, delta or ratio for that effect already
-  appears in the same clause ("dramatically reduces latency by 38%" → "reduces latency by
-  38%"), or (b) modifying an unhedged reporting verb ("Table 2 clearly shows" → "Table 2
-  shows"). Keep visual-clarity senses ("the micrograph clearly resolves").
+- **Shallow trailing clauses (`-ing` or `, which <benefit>`).** Cut unsupported trailing
+  benefit clauses ("..., enabling ministries to adapt it...", "..., which allows them to..."),
+  or give them their own verb if supported. Keep participles stating method ("using X") or
+  carrying a number/named object ("improving BLEU by 2").
+- **False ranges.** Replace abstract "from X to Y" spans naming no scale ("from basic theory to
+  clinical practice") with concrete scope. Keep literal numeric, temporal or physical ranges.
+- **Inflated significance and vacuous concessions.** Drop hype phrases ("plays a key role",
+  "marks a shift", "paves the way", "opens new avenues", "sheds light on" in results) while
+  keeping the fact. When "While/Although <limitation or negative result>, <vacuous praise>"
+  buries a finding under empty praise ("remains promising", "demonstrates overall robustness"),
+  drop the praise and promote the limitation to the main clause (substituting the named subject
+  and adding "However," if the preceding sentence is positive), unless the next sentence refers
+  back to or contrasts with the dropped clause. For "Despite <NP>" or unbacked comparatives/
+  thresholds ("competitive", "practical", "viable") without a concrete compensating fact, leave
+  intact and ask (Pass 0 E/F). Keep concrete compensating facts, practical-relevance context
+  ("negligible for offline batch processing") and explicit scope.
+- **Editorial hype and self-supporting reaction words.** Flag adverbs or adjectives that assert
+  drama, surprise or tell the reader how to react instead of letting the fact or a stated prior
+  expectation earn it:
+  - *On numbers or reporting verbs:* delete "dramatically", "impressively", "remarkably",
+    "strikingly", "clearly" in unhedged affirmative assertions when an explicit numeric
+    magnitude/delta/ratio is already in the clause ("dramatically reduces latency by 38%" →
+    "reduces latency by 38%") or when modifying an unhedged reporting verb ("Table 2 clearly
+    shows" → "Table 2 shows"). Never delete under negation, lexical negatives ("fails",
+    "unlikely", "without"), conditionals or questions. Keep visual-clarity senses ("clearly
+    resolves").
+  - *Reaction adjectives:* drop "intriguing", "promising", "interesting", "surprising",
+    "striking", "curious", "fascinating" when deleting them leaves the factual claim intact and
+    no prior expectation being violated is stated in the same or adjacent sentence. Never
+    delete under negation, lexical negatives ("no", "not", "without", "unlikely"), comparatives
+    ("more/less promising"), or when the adjective carries a substantive hedge.
 - **Not X but Y.** "Not merely an engineering trick, but a window into...". State Y unless a
   named prior result asserts X.
-- **Half a contrast.** "real", "true", "genuine", "actual" or "itself" with the contrasted
-  counterpart unnamed in that sentence or the one before. Name the counterpart or drop the
-  word. Keep technical senses (real-valued, true positive, ground truth, real-time) and
-  "itself" when the contrast follows in the same or next sentence.
+- **Half a contrast.** "real", "true", "genuine", "actual", "itself" with the contrasted
+  counterpart unnamed here or in the prior sentence. Name it or drop the word. Keep technical
+  senses (real-valued, true positive, ground truth, real-time) and "itself" when contrasted
+  nearby.
 - **Vague connection.** "closely related to", "builds on", "is associated with". State how if
-  given, or ask. Keep when the same or next sentence explains how.
+  given, or ask. Keep if the same or next sentence explains how.
 - **Borrowed authority.** Uncited "recent work has shown", "it is well known", "often called".
-  Ask for a citation or propose `[cut?]`. Never invent a citation.
-- **Stacked qualifiers.** "may potentially help to some extent", "suggesting a potential".
-  Keep one hedge, only if evidence is uncertain.
+  Ask for a citation or propose `[cut?]`.
+- **Stacked qualifiers.** "may potentially help to some extent", "suggesting a potential". Keep
+  one hedge only if evidence is uncertain.
 - **Arguing with no one.** Rejecting an option neither cited nor raised earlier. Propose
   `[cut?]`.
-- **Throat-clearing openers.** "It is important to note that", "It is worth noting that",
-  "Importantly,". Delete the opener and capitalize the claim, preserving any contrast word
-  already present in the clause (never invent "However,").
-- **Writing about the document.** "In this section we describe...", droppable "In this work,".
-  Keep numbered cross-references and paper roadmaps.
+- **Throat-clearing openers.** Delete "It is important to note that", "It is worth noting that",
+  "Importantly," and capitalize the claim, keeping any contrast word already present (never
+  invent "However,").
+- **Writing about the document.** Cut droppable meta-scaffolding ("In this section we
+  describe...", repeated "In this work,"). Keep a single "In this work/paper," pivoting from
+  prior work to this study (in an abstract or intro), numbered cross-references and roadmaps.
 - **Decorative bold and labeled lists.** Turn bold-colon bullets into prose when labels add no
   information.
-- **Stiff vocabulary (style check only).** Replace when a plain word is just as precise:
-  actionable, bolster, crucial, delve, enhance, frictionless, garner, interplay, intricate,
-  key (adj.), landscape (abstract), leverage, meticulous, pivotal, robust (figurative),
-  seamless, showcase, testament, underscore (verb), valuable, vibrant, novel (as praise).
+- **Stiff vocabulary (style check only).** Replace when a plain word is as precise: actionable,
+  bolster, crucial, delve, enhance, frictionless, garner, interplay, intricate, key (adj.),
+  landscape (abstract), leverage, meticulous, pivotal, robust (figurative), seamless, showcase,
+  testament, underscore (verb), valuable, vibrant, novel (as praise).
 
 ## Pass 2: jargon and terminology drift
 
-For each technical term, ask whether the intended reader has already met it or knows it from a
-neighbouring field. If not, add a short inline gloss or replace it with a plain description,
-unless the term is needed later. On single-paragraph excerpts, assume project labels (Aim 1,
-WP3, a named dataset) were defined earlier and flag only terms inside this paragraph's scope. A
-gloss fixing project scope is a question for the author.
+For each technical term, check whether the intended reader knows it from a neighbouring field.
+If not, add a short inline gloss, or replace it with a plain description if the term is not
+needed later. On single-paragraph excerpts, assume project labels (Aim 1, WP3, named datasets)
+were defined earlier. A gloss fixing project scope is a Question for the author.
 
-Use one label consistently per concept or group. Model drafts drift across synonyms
-(clinicians, physicians, participants, annotators, or students, learners, pupils). Standardize
-on the first term and ask if the groups differ.
+Standardize synonym drift across a concept or group (clinicians/physicians/annotators;
+students/learners/pupils) to the first term and ask if the groups differ.
 
 ## Pass 3: flow (Gopen & Swan)
 
-Readers expect known context at the start (topic position) and new information at the end
-(stress position). Touch a sentence in Pass 3 only when it fails rules 1–4. Leave passing
-sentences untouched.
+Known context opens a sentence (topic position), and new information closes it (stress
+position). Touch a sentence only if it fails 1–4. Leave passing sentences untouched.
 
 1. **Topic position links back.** Open each sentence after the first from the previous ending
-   or an introduced concept, without paraphrasing the previous sentence (Pass 0 B), inventing
-   causal links (Ground rules), or stuffing mechanical adverb openers ("Furthermore,",
-   "Moreover,", "Additionally,", "Consequently,"). For existing sentence-initial additive
-   openers ("Moreover,", "Furthermore,", "Additionally,", "In addition,"), delete them when
-   topic position already links back. When two or more appear in a paragraph without topic
-   links, replace at least one with a topic-position link or merge only when points naturally
-   connect (keep a single opener or independent points, such as multi-finding summaries). Never
-   silently delete existing causal openers ("Consequently,", "Therefore,"). Keep contrast
-   markers ("However,", "Yet"). Good links: a purpose clause ("To study this transfer, ..."), a
-   scale or condition clause (avoid three consecutive fronted purpose or condition clauses
-   unless parallel), a stated cause, a contrast word ("instead", "However,", "Yet"), or
-   repeating the previous ending as the new subject. Align the grammatical subject with the
-   sentence's topic.
+   or an introduced concept without paraphrasing (Pass 0 B), inventing causal links (Ground
+   rules), or stuffing mechanical adverb openers ("Moreover,", "Furthermore,", "Additionally,",
+   "Consequently,"). Good links: repeating the previous ending as subject, a stated cause, a
+   contrast word ("instead", "However,", "Yet"), or a purpose/condition clause (avoid three
+   consecutive fronted purpose/condition clauses unless parallel). Align grammatical subject
+   with topic.
+   - *Existing openers:* delete sentence-initial additive openers ("Moreover,", "Furthermore,",
+     "Additionally,", "In addition,") when topic position already links back. If two or more
+     appear in a paragraph without topic links, replace at least one with a topic link or merge
+     only when points naturally connect (keep a single opener or independent multi-finding
+     points). Never silently delete causal openers ("Consequently,", "Therefore,"). Keep
+     contrast markers ("However,", "Yet").
 2. **Stress position carries the point.** End on the new claim, not a detached hedge or
-   timeframe ("over six months"). Move a trailing qualifier to the front only when moving it
-   preserves exact scope and meaning (fronting "after the grant ends" in "Workshops will
-   support adoption after the grant ends" wrongly implies the workshops happen after the
-   grant). A closing citation or "(Section 3)" does not occupy stress position.
-3. **Subject and verb close together.** When more than one clause or about ten words separate
-   subject and verb, move the interruption to the end or split the sentence.
-4. **Merge short add-on sentences** when the second only adds a clause to the first (unless it
-   carries a closing contrast). Vary repeated identical openers ("We... We... We...").
+   timeframe ("over six months"). Front a trailing qualifier only when scope and meaning stay
+   identical (fronting "after the grant ends" in "Workshops will support adoption after the
+   grant ends" wrongly puts the workshops after the grant). Citations and "(Section 3)" do not
+   occupy stress position.
+3. **Subject and verb close together.** If >1 clause or ~10 words separate subject and verb,
+   move the interruption to the end or split.
+4. **Merge short add-on sentences** when the second only adds a clause (unless it carries a
+   closing contrast). Vary repeated identical openers ("We... We... We...").
 
 ## Pass 4: constraints, faithfulness and self-audit
 
-- **Limits.** Recount word limits after every pass. Trim by collapsing verb chains ("locate,
-  remove, rebuild and transplant") and redundant qualifiers. Cutting a claim stays a Pass 0
-  `[cut?]` proposal. Recheck page limits by recompiling LaTeX sources.
+- **Limits.** Recount word limits after edits. Trim by collapsing verb chains and redundant
+  qualifiers (cutting a claim stays `[cut?]`). Recompile LaTeX if checking page limits.
 - **No new sentences.** Never write a fully new sentence. List every sentence rebuilt from two
   of the author's.
-- **Cross-paragraph and table consistency.** On multi-paragraph drafts, check that numbers,
-  sample sizes, milestones, metrics and terms do not drift between aims and methods. Flag any
-  mismatch as a question. On any draft, if the user explicitly supplies a results table or
-  config, check draft numbers and settings against it and raise author questions on real
-  mismatches (ignoring standard rounding or unit conversion) without overwriting. Never scan
-  the workspace, and never flag table entries omitted from prose or prose claims outside the
-  table's scope.
-- **Post-cut continuity.** Mentally strip each `[cut? ...]`. If stripping it orphans a needed
-  antecedent or fact downstream, revoke the `[cut?]` (per Pass 0 A/B Keep). If it only breaks
-  a mechanical opener ("To address this gap,", "However,") or first acronym expansion, never
-  extend `[cut? ...]` across sentence boundaries or pre-apply the conditional fix to the
-  surviving sentence. Instead, note the follow-up fix on the `[cut?]` sentence's Report line,
-  naming the paragraph and target phrase (for example, `if cut accepted: in P2, drop "To
-  address this gap," in "To address this gap, we..." / expand "EHRs" at next mention`).
-- **Faithfulness and self-slop audit.** Re-read the revised text against the original before
-  returning: confirm no number, hedge, scope qualifier or verb tense shifted upward, and
-  confirm your own rewrites did not introduce any tic from `house-style.md` or Pass 1b (`-ing`
-  / `, which` tails, stiff vocabulary, mechanical transitions). Revert any edit that does not
-  fix a specific failing rule in Passes 0–3 (especially wordier Pass 1b or Pass 3 paraphrases).
+- **Cross-paragraph and table consistency.** Check that numbers, sample sizes, milestones,
+  metrics and terms do not drift across paragraphs, raising Questions on mismatches without
+  overwriting. If the user explicitly supplies a results table or config, check draft
+  numbers/settings against it and raise Questions on real mismatches (ignoring rounding or unit
+  conversion) without overwriting. Never scan the workspace, and never flag omitted table
+  entries or out-of-scope prose claims.
+- **Post-cut continuity.** Mentally strip each `[cut? ...]`. If that orphans a needed
+  antecedent or fact downstream, revoke the `[cut?]` (Pass 0 A/B Keep). If it only breaks a
+  mechanical opener ("To address this gap,", "However,") or first acronym expansion, do not
+  extend `[cut? ...]` across sentence boundaries or pre-apply the fix to the surviving
+  sentence. Note the conditional fix on the `[cut?]` sentence's Report line (for example,
+  `if cut accepted: in P2, drop "To address this gap," / expand "EHRs" at next mention`).
+- **Faithfulness and self-slop audit.** Re-read revised against original: confirm no number,
+  hedge, scope qualifier or tense shifted upward, confirm rewrites introduced no `house-style.md`
+  or Pass 1b tic (`-ing` / `, which` tails, stiff vocabulary, mechanical transitions), and
+  revert any edit not fixing a failing rule in Passes 0–3 (especially wordier Pass 1b or Pass 3
+  paraphrases). When a shell is available and files exist, optionally run
+  `python3 <skill-dir>/scripts/audit.py --original <orig> --revised <rev>` (where `<skill-dir>`
+  is the directory containing this `SKILL.md`) to verify exact word counts, preserved numbers
+  and verbatim `[cut? ...]` spans. On high-stakes drafts over 400 words, an independent
+  fresh-context faithfulness check is recommended.
 
 ## When not to act
 
 - Keep technical uses ("robust estimator", "key" in key-value, "gated" units, "highlight" for
   figure colour) and hedges required by the evidence.
 - Do not inject "voice" or personality. Target plain scientific prose.
-- Hollow and AI-sounding differ. Uniform sentence length and spotless grammar remain after
-  these passes and are not targets to break. A clean audit does not prove human authorship.
+- Hollow and AI-sounding differ. Uniform sentence length and spotless grammar are not targets
+  to break. A clean audit does not prove human authorship.
 
 ## Output
 
@@ -339,45 +298,6 @@ Return, in this order:
    state whether the answer is a project fact or a citation.
 2. **Revised text.** Keep proposed whole-sentence cuts verbatim in `[cut? ...]`.
 3. **Report.** One line per changed or flagged sentence: paragraph number, old → new (or
-   `[cut?]`), primary rule + failed test (plus secondary applied rules in parentheses). Group
-   Pass 3 links on one line unless a sentence moved. Finish with word count before and after
-   (and if `[cut?]` proposals are accepted), plus the list of rebuilt sentences.
-
-## Follow-up integration
-
-Run only when the author replies to Questions, `[cut?]` proposals or author-text proposals
-(skipping Passes 0–4):
-
-1. **Lock untouched text.** Edit only sentences (or a Pass 0 G paragraph) with an answered
-   Question, an accepted `[cut?]` or proposal, a Pass 4 Report-noted follow-up fix (even if
-   that fix lands in an otherwise untouched paragraph), or an explicit author edit request.
-2. **Minimal-syntax binding.** Weave each author-supplied fact into its flagged slot in plain
-   scientific register, with no editorial gloss, justification padding or added commentary.
-3. **Apply decisions.** Delete accepted `[cut? ...]` sentences (applying Report-noted opener
-   or acronym fixes). Unwrap rejected `[cut? ...]` verbatim (integrating any answered Question
-   or explicit edit). Leave undecided `[cut? ...]` wrapped verbatim. Apply accepted
-   author-text proposals and leave rejected ones verbatim.
-4. **Targeted audit.** Run Pass 1a on newly inserted or rewritten wording, and Pass 1b only on
-   newly inserted or rewritten wording in model-drafted paragraphs (never run Pass 1b on
-   author-written paragraphs, and never re-edit untouched words of a sentence that only
-   received a mechanical opener or acronym fix). Run Pass 4 faithfulness and self-slop checks
-   on modified wording (not untouched original words), plus full-draft consistency (raising
-   Questions only, never silently editing locked text) and full-draft word count.
-5. **Output.** Return remaining unanswered Questions (plus any new consistency Questions), the
-   full updated Revised text, and a follow-up Report covering only newly applied changes plus
-   the updated full-draft word count.
-
-## Related skills and sources
-
-- `self-check` in github.com/borgr/paper-sharpener queries a finished paper against itself (numbers,
-  cross-references, claim calibration, terminology drift). This skill edits draft prose, mostly
-  model-drafted. Run self-check after it before submission.
-- The grant-writing skills in `borgr/bsf-review` budget emphasis devices, including "not X but
-  Y" (their D4). This skill cuts only the empty cases.
-- Sources: the author's corrections on a 2026 grant draft; blader/humanizer (MIT,
-  github.com/blader/humanizer), which builds on Wikipedia's "Signs of AI writing"; Gopen &
-  Swan, "The Science of Scientific Writing" (American Scientist, 1990).
-- The repository's `eval/` folder holds the test material and results (pre-2023 human papers,
-  unedited model drafts, a
-  blind held-out set with its key, and two rounds of Claude and Gemini annotations).
-  The repository's `REVIEW_PROMPT.md` asks another model to test and criticize the skill.
+   `[cut?]`), primary rule + failed test (secondary rules in parentheses). Group Pass 3 links
+   on one line unless a sentence moved. End with word count before and after (and if `[cut?]`
+   proposals are accepted) plus the list of rebuilt sentences.

@@ -9,15 +9,15 @@ Pass 1a. Keep the same form: the tic, an example, the fix, and what to keep.
 
 | Tic | Example | Fix |
 |---|---|---|
-| "what" as a noun | "inherits *what* the earlier ones learned" | Name the referent from the text ("starts from the previous stage's parameters"), or ask if naming needs a fact. Keep indirect questions ("predict what generalizations it acquired") and fixed technical phrases |
+| Bare "what" as a noun | "inherits *what* the earlier ones learned", "to see *what* survives" | Name the referent if already in the text ("starts from the previous stage's parameters"), or ask if unnamed (never invent). Keep "what \<noun\>" ("predict what generalizations it acquired"), genuinely open research questions ("what is learnable"), and fixed technical phrases |
 | Stacked question words | "*How and when* this helps, and *for how long*, is unclear" | State a direct claim using a reason in the text, or ask |
 | "account" meaning theory | "a simple *account*" | "theory", "hypothesis", "explanation", or the content. Keep established field terms ("dual-system accounts") |
-| this/these + new label | "*this* inheritance" when "inheritance" never appeared | Repeat the noun. Keep "these models" right after models were named |
+| this/these + new label | "*this* inheritance" when "inheritance" never appeared | Repeat the noun. Keep clear anaphoric bridging nouns ("these models", "this approach", "these results") |
 | "thing" | any | Name the referent |
 | "a simple / one clear" | "support *a simple* account" | Drop the praise adjective. Keep technical senses ("simple differentiable estimator") |
 | Intensifiers | "crucially", "notably", "directly" | Delete when meaning is unchanged. Keep technical senses ("directly optimizes") and narrowing uses ("notably morphological ones") |
 | "The outcome is..." | closing line | Name the deliverable |
-| Empty filler | "the whole process", "fast-moving question" | Delete |
+| Empty filler | "the whole process", "fast-moving question", non-technical "actually", "basically", "simply", filler "just", filler "brief" | Delete when meaning is unchanged. Keep restrictive "just" (= "only"), temporal "brief" ("a brief 50 ms stimulus"), and contrastive "actually" ("not actually linear") |
 
 ## Punctuation
 - **No colon lead-ins** after a full clause in place of "because" or "for example" ("Safety is

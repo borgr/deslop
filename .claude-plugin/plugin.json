@@ -1,9 +1,9 @@
 {
   "name": "deslop",
-  "description": "Edit model-drafted scientific and grant prose: cut hollow sentences and checklist paragraphs, ask for missing facts, never invent them",
-  "version": "1.0.0",
+  "description": "Edit model-drafted scientific prose (/deslop) and research social threads (/deslop-social): cut hollow sentences, hype and checklist paragraphs without inventing facts",
+  "version": "1.1.0",
   "authors": [{ "name": "Leshem Choshen", "url": "https://github.com/borgr" }],
   "homepage": "https://github.com/borgr/deslop",
   "repository": "https://github.com/borgr/deslop",
-  "keywords": ["ai-writing", "editing", "grant-writing", "academic-writing", "llm-drafts"]
+  "keywords": ["ai-writing", "editing", "grant-writing", "academic-writing", "social-media", "llm-drafts"]
 }
